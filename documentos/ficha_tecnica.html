@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Avance C3 - Microtienda de Ropa</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, "Segoe UI", sans-serif; font-size: 10.5pt; color: #222; line-height: 1.35; margin: 0; }
+
+  /* Portada */
+  .portada { border-left: 10px solid #0f766e; padding: 6px 0 6px 16px; margin-bottom: 10px; }
+  .portada .uni { font-size: 9pt; letter-spacing: 2px; color: #0f766e; text-transform: uppercase; font-weight: 700; }
+  .portada h1 { font-family: Georgia, "Times New Roman", serif; font-size: 23pt; margin: 4px 0 2px; color: #134e4a; font-weight: normal; }
+  .portada .sub { font-size: 11pt; color: #b45309; font-style: italic; }
+
+  .datos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 8px 0 4px; }
+  .dato { background: #f0fdfa; border-top: 3px solid #14b8a6; padding: 5px 8px; font-size: 9.5pt; }
+  .dato b { display: block; font-size: 8pt; color: #0f766e; text-transform: uppercase; letter-spacing: 1px; }
+  .dato.ancho { grid-column: span 3; }
+
+  /* Títulos */
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #134e4a; font-size: 14pt;
+       margin: 12px 0 5px; page-break-after: avoid; display: flex; align-items: center; gap: 8px; }
+  h2 .num { background: #b45309; color: #fff; font-family: Calibri, sans-serif; font-size: 10pt; font-weight: 700;
+            border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+  h2::after { content: ""; flex: 1; border-bottom: 1px dotted #0f766e; margin-left: 6px; }
+  p { margin: 3px 0 6px; text-align: justify; }
+  code { font-family: Consolas, monospace; font-size: 9pt; color: #9a3412; }
+
+  /* Tablas */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #ccfbf1; color: #134e4a; text-align: left; padding: 4px 7px; border-bottom: 2px solid #0f766e; }
+  td { padding: 3px 7px; border-bottom: 1px solid #d1d5db; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Capturas */
+  .fila { display: flex; gap: 12px; justify-content: center; page-break-inside: avoid; margin: 6px 0; }
+  .cap { flex: 1; margin: 0; }
+  .cap img { width: 100%; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .cap .pie { font-size: 8.5pt; color: #374151; margin-top: 4px; padding-left: 6px; border-left: 3px solid #b45309; }
+  .cap .pie b { color: #b45309; }
+
+  .nota { background: #fffbeb; border: 1px dashed #d97706; padding: 6px 10px; font-size: 9.5pt; margin: 6px 0; page-break-inside: avoid; }
+
+  /* Bitácora */
+  .paso { display: flex; gap: 10px; margin: 5px 0; page-break-inside: avoid; }
+  .paso .n { min-width: 26px; height: 26px; border-radius: 4px; background: #0f766e; color: #fff; font-weight: 700;
+             display: flex; align-items: center; justify-content: center; }
+  .paso .t { flex: 1; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; font-size: 9.5pt; }
+  .paso .t i { color: #555; }
+  .salto { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="uni">Universidad Laica Eloy Alfaro de Manabí · Carrera de Software</div>
+  <h1>Avance C3 — Microtienda de Ropa</h1>
+  <div class="sub">Documento técnico del menú principal y de los formularios internos programados</div>
+</div>
+
+<div class="datos">
+  <div class="dato"><b>Asignatura</b>Programación Estructurada, 2.º nivel</div>
+  <div class="dato"><b>Fecha de entrega</b>10 de diciembre de 2026</div>
+  <div class="dato"><b>Proyecto NetBeans</b><code>ProyecMenuFinal</code></div>
+  <div class="dato ancho"><b>Equipo de trabajo</b>Samira Stefania Mecias Zambrano · Zambrano Barre Anyela Estefania · Loor Ramos Andy Leonel</div>
+  <div class="dato ancho"><b>Herramientas</b>Apache NetBeans IDE 18 · Java JDK 17 · Interfaz Swing · Almacenamiento en archivos de texto plano</div>
+  <div class="dato ancho"><b>Código fuente</b>(pendiente: se agregará el enlace al subir el proyecto a GitHub)</div>
+</div>
+
+<h2><span class="num">I</span>Resumen del sistema</h2>
+<p>La Microtienda de Ropa es un programa de escritorio pensado para una tienda pequeña que necesita llevar el control de
+sus clientes y de lo que cada uno compra. Todo funciona desde una sola ventana principal: al elegir una opción del menú,
+el formulario correspondiente se abre como una ventana interna, que se puede mover, minimizar o cerrar. Los datos no se
+pierden al cerrar el programa, porque se guardan en dos archivos de texto: <code>clientes.txt</code> y <code>ventas.txt</code>.</p>
+
+<h2><span class="num">II</span>Navegación del programa</h2>
+<p>La ventana principal (<code>fMenu</code>) es un <code>JFrame</code> que contiene un <code>JDesktopPane</code>, es decir, un
+"escritorio" donde se colocan los formularios internos (<code>JInternalFrame</code>). La barra de menú está dividida por
+módulos:</p>
+
+<table>
+  <tr><th style="width:22%">Menú</th><th style="width:22%">Opción</th><th>¿Qué ocurre al pulsarla?</th></tr>
+  <tr><td>Gestión</td><td>Clientes</td><td>Se abre el formulario <code>fCliente</code> (catálogo de clientes).</td></tr>
+  <tr><td>Ventas</td><td>Registrar venta</td><td>Se abre el formulario <code>fVenta</code> (registro de compras).</td></tr>
+  <tr><td>Reportes</td><td>Dashboard</td><td>Aparece un aviso: el panel de estadísticas se construirá en la fase final.</td></tr>
+  <tr><td>Ayuda</td><td>Integrantes</td><td>Muestra el nombre del sistema y de los tres integrantes del equipo.</td></tr>
+</table>
+
+<div class="fila">
+  <figure class="cap">
+    <img src="../capturas/1_menu_principal.jpg">
+    <div class="pie"><b>Captura 1.</b> Ventana principal con el menú Gestión abierto.</div>
+  </figure>
+  <figure class="cap">
+    <img src="../capturas/6_integrantes.jpg">
+    <div class="pie"><b>Captura 2.</b> Mensaje de Ayuda → Integrantes.</div>
+  </figure>
+</div>
+
+<div class="nota"><b>¿Cómo se abre un formulario?</b> Cada opción del menú ejecuta tres líneas:
+<code>fCliente objCliente = new fCliente();</code> crea el formulario, <code>objCliente.setVisible(true);</code> lo muestra y
+<code>jDesktopPane1.add(objCliente, 0);</code> lo pone dentro del escritorio, adelante de los demás.</div>
+
+<h2><span class="num">III</span>Módulo de Clientes (formulario maestro)</h2>
+<p>En este formulario se registran las personas que compran en la tienda. Tiene cuatro cajas de texto, cuatro botones y una
+tabla (<code>JTable</code>). Al abrirse, el programa lee <code>clientes.txt</code> y llena la tabla automáticamente.</p>
+
+<table>
+  <tr><th style="width:16%">Botón</th><th>Funcionamiento</th></tr>
+  <tr><td><b>Guardar</b></td><td>Revisa los datos, comprueba que la cédula no esté repetida, añade la fila a la tabla y reescribe el archivo.</td></tr>
+  <tr><td><b>Editar</b></td><td>Se elige un cliente en la tabla (sus datos suben a las cajas), se corrige y se guarda el cambio.</td></tr>
+  <tr><td><b>Eliminar</b></td><td>Pregunta "¿Seguro?" y, si se acepta, quita la fila de la tabla y del archivo.</td></tr>
+  <tr><td><b>Limpiar</b></td><td>Deja las cajas de texto en blanco para un nuevo registro.</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:16%">Campo</th><th style="width:40%">Regla de validación</th><th>Mensaje que ve el usuario</th></tr>
+  <tr><td>Todos</td><td>No pueden quedar vacíos</td><td>"Todos los campos son obligatorios."</td></tr>
+  <tr><td>Cédula</td><td>Exactamente 10 números y sin repetirse</td><td>"La cédula debe tener 10 números."</td></tr>
+  <tr><td>Nombre</td><td>Solo letras y espacios</td><td>"El nombre solo puede tener letras."</td></tr>
+  <tr><td>Teléfono</td><td>Exactamente 10 números</td><td>"El teléfono debe tener 10 números."</td></tr>
+  <tr><td>Correo</td><td>Debe tener <code>@</code> y un punto</td><td>"El correo no es válido."</td></tr>
+</table>
+
+<div class="fila">
+  <figure class="cap">
+    <img src="../capturas/2_clientes_tabla.jpg">
+    <div class="pie"><b>Captura 3.</b> Tres clientes guardados y listados en la tabla.</div>
+  </figure>
+  <figure class="cap">
+    <img src="../capturas/3_error_validacion.jpg">
+    <div class="pie"><b>Captura 4.</b> Se intentó guardar la cédula "13abc" y el sistema lo impide.</div>
+  </figure>
+</div>
+
+<h2><span class="num">IV</span>Módulo de Ventas (formulario transaccional)</h2>
+<p>Aquí se anota cada compra. Lo importante es que el cliente <b>no se escribe a mano</b>: se escoge en una lista desplegable
+(<code>JComboBox</code>) que el programa llena leyendo <code>clientes.txt</code>. Por eso solo se puede vender a alguien que ya
+fue registrado en el módulo de Clientes. Si se crea un cliente nuevo con este formulario abierto, el botón
+<b>Recargar clientes</b> vuelve a leer la lista.</p>
+
+<table>
+  <tr><th style="width:22%">Regla del negocio</th><th>Explicación</th></tr>
+  <tr><td>Cliente existente</td><td>Si la lista está vacía, se pide registrar primero un cliente.</td></tr>
+  <tr><td>Cantidad</td><td>Número entero entre 1 y 100 prendas por venta.</td></tr>
+  <tr><td>Precio</td><td>Número mayor que 0; los decimales se escriben con punto (ej. 12.50).</td></tr>
+  <tr><td>Total</td><td>Lo calcula el programa: <code>cantidad * precio</code>, redondeado a dos decimales.</td></tr>
+</table>
+<p>Al pulsar <b>Registrar venta</b>, la nueva fila aparece al momento en la tabla y se agrega al final de <code>ventas.txt</code>
+sin borrar las ventas anteriores.</p>
+
+<div class="fila">
+  <figure class="cap">
+    <img src="../capturas/4_ventas_lista_clientes.jpg">
+    <div class="pie"><b>Captura 5.</b> La lista de clientes viene del módulo de Clientes.</div>
+  </figure>
+  <figure class="cap">
+    <img src="../capturas/5_ventas_registradas.jpg">
+    <div class="pie"><b>Captura 6.</b> Tres ventas registradas con su total.</div>
+  </figure>
+</div>
+
+<h2><span class="num">V</span>Modelo de datos</h2>
+<p>Cada archivo funciona como una tabla: una línea es un registro y el punto y coma (<code>;</code>) separa los campos. La
+<b>cédula</b> es la llave que une ambos archivos (un cliente puede tener muchas ventas).</p>
+
+<table>
+  <tr><th colspan="4">Tabla CLIENTE — archivo <code>clientes.txt</code></th></tr>
+  <tr><td style="width:8%"><b>1</b></td><td style="width:22%">cedula</td><td style="width:20%">Texto (10)</td><td><b>Llave primaria (PK)</b>, no se repite</td></tr>
+  <tr><td><b>2</b></td><td>nombre</td><td>Texto</td><td>Nombre y apellido</td></tr>
+  <tr><td><b>3</b></td><td>telefono</td><td>Texto (10)</td><td>Número celular</td></tr>
+  <tr><td><b>4</b></td><td>correo</td><td>Texto</td><td>Correo electrónico</td></tr>
+</table>
+
+<table>
+  <tr><th colspan="4">Tabla VENTA — archivo <code>ventas.txt</code></th></tr>
+  <tr><td style="width:8%"><b>1</b></td><td style="width:22%">cedula</td><td style="width:20%">Texto (10)</td><td><b>Llave foránea (FK)</b> → CLIENTE.cedula</td></tr>
+  <tr><td><b>2</b></td><td>cliente</td><td>Texto</td><td>Nombre copiado para mostrarlo en la tabla</td></tr>
+  <tr><td><b>3</b></td><td>prenda</td><td>Texto</td><td>Producto vendido</td></tr>
+  <tr><td><b>4</b></td><td>cantidad</td><td>Entero</td><td>De 1 a 100</td></tr>
+  <tr><td><b>5</b></td><td>precio</td><td>Decimal</td><td>Precio unitario en dólares</td></tr>
+  <tr><td><b>6</b></td><td>total</td><td>Decimal</td><td>cantidad × precio</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:50%">Contenido real de clientes.txt</th><th>Contenido real de ventas.txt</th></tr>
+  <tr><td style="white-space:nowrap; font-size:8.5pt"><code>1312345678;Ana Perez;0991234567;ana@gmail.com<br>1309876543;Luis Mendoza;0987654321;luis@gmail.com<br>1305554443;Maria Lopez;0961112233;maria@hotmail.com</code></td>
+      <td style="white-space:nowrap; font-size:8.5pt"><code>1312345678;Ana Perez;Camiseta;3;12.5;37.5<br>1309876543;Luis Mendoza;Pantalon;2;25.0;50.0<br>1305554443;Maria Lopez;Vestido;1;40.0;40.0</code></td></tr>
+</table>
+
+<h2><span class="num">VI</span>Registro del uso de inteligencia artificial</h2>
+<p>El equipo trabajó con <b>Claude</b> (Anthropic) desde su aplicación de escritorio. La IA vio el video guía del docente,
+revisó el proyecto abierto en NetBeans, escribió el código y lo ejecutó en pantalla mientras el equipo observaba y hacía
+preguntas. Estas fueron las peticiones principales:</p>
+
+<div class="paso"><div class="n">1</div><div class="t"><b>Revisión inicial.</b> <i>"Analiza el video del profesor y revisa en NetBeans si mi proyecto está correcto."</i><br>
+Se detectó que la opción Cliente del menú no abría nada; se conectó y se corrigió el título del formulario.</div></div>
+<div class="paso"><div class="n">2</div><div class="t"><b>Programación de los formularios.</b> <i>"Hay que hacer 2 formularios que funcionen, por ejemplo una microtienda; el código tiene que ser súper básico porque debo explicarlo en la prueba."</i><br>
+Se reorganizó el menú por módulos y se programaron <code>fCliente</code> (guardar, editar, eliminar, validar) y <code>fVenta</code> (lista de clientes, reglas y total).</div></div>
+<div class="paso"><div class="n">3</div><div class="t"><b>Datos del equipo.</b> <i>"Te paso los nombres de los integrantes."</i><br>
+Se añadió la opción Ayuda → Integrantes.</div></div>
+<div class="paso"><div class="n">4</div><div class="t"><b>Pruebas y evidencias.</b> <i>"Toma tú las capturas para aprender mientras te veo."</i><br>
+Se probaron los errores de validación, se revisaron los archivos <code>.txt</code> y se tomaron las capturas de este documento.</div></div>
+<div class="paso"><div class="n">5</div><div class="t"><b>Documentación.</b> <i>"Arma la ficha técnica del avance."</i><br>
+Se redactó este documento con las capturas, el modelo de datos y este registro.</div></div>
+
+<div class="nota"><b>Aprendizaje del equipo:</b> la IA explicó cada parte del código con ejemplos simples (<code>if</code>,
+<code>split(";")</code>, <code>addRow</code>, <code>FileWriter</code>) para que los tres integrantes puedan defenderlo en la revisión práctica.</div>
+
+</body>
+</html>

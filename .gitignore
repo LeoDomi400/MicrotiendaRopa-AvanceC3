@@ -1,0 +1,9 @@
+# Archivos que NetBeans genera al compilar (se vuelven a crear solos)
+build/
+dist/
+
+# Configuración privada de NetBeans de cada computadora
+nbproject/private/
+
+# Configuración local del asistente
+.claude/
