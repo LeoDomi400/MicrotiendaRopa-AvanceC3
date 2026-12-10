@@ -192,18 +192,22 @@ sin borrar las ventas anteriores.</p>
 
 <h2><span class="num">VI</span>Registro del uso de inteligencia artificial</h2>
 <p>El equipo trabajó con <b>Claude</b> (Anthropic) desde su aplicación de escritorio. La IA vio el video guía del docente,
-revisó el proyecto abierto en NetBeans, escribió el código y lo ejecutó en pantalla mientras el equipo observaba y hacía
-preguntas. Estas fueron las peticiones principales:</p>
+revisó el proyecto abierto en NetBeans, escribió el código, lo probó y explicó cada parte al equipo.
+Estas fueron las etapas principales:</p>
 
 <div class="paso"><div class="n">1</div><div class="t"><b>Revisión inicial.</b> <i>"Analiza el video del profesor y revisa en NetBeans si mi proyecto está correcto."</i><br>
 Se detectó que la opción Cliente del menú no abría nada; se conectó y se corrigió el título del formulario.</div></div>
-<div class="paso"><div class="n">2</div><div class="t"><b>Programación de los formularios.</b> <i>"Hay que hacer 2 formularios que funcionen, por ejemplo una microtienda; el código tiene que ser súper básico porque debo explicarlo en la prueba."</i><br>
-Se reorganizó el menú por módulos y se programaron <code>fCliente</code> (guardar, editar, eliminar, validar) y <code>fVenta</code> (lista de clientes, reglas y total).</div></div>
-<div class="paso"><div class="n">3</div><div class="t"><b>Datos del equipo.</b> <i>"Te paso los nombres de los integrantes."</i><br>
+<div class="paso"><div class="n">2</div><div class="t"><b>Planteamiento de los formularios.</b> <i>"Hay que hacer 2 formularios que funcionen, por ejemplo una microtienda; el código tiene que ser súper básico porque debo explicarlo en la prueba."</i><br>
+La IA propuso el tema Microtienda de Ropa y el equipo lo aprobó; se reorganizó el menú por módulos.</div></div>
+<div class="paso"><div class="n">3</div><div class="t"><b>Formulario 1 — Clientes.</b><br>
+Se programó <code>fCliente</code>: guardar, editar, eliminar y listar clientes en <code>clientes.txt</code>, con validación de campos vacíos, cédula, teléfono, nombre y correo.</div></div>
+<div class="paso"><div class="n">4</div><div class="t"><b>Formulario 2 — Ventas.</b><br>
+Se programó <code>fVenta</code>: lista desplegable con los clientes de <code>clientes.txt</code>, reglas de cantidad y precio, cálculo del total y registro en <code>ventas.txt</code>.</div></div>
+<div class="paso"><div class="n">5</div><div class="t"><b>Datos del equipo.</b> <i>"Te paso los nombres de los integrantes."</i><br>
 Se añadió la opción Ayuda → Integrantes.</div></div>
-<div class="paso"><div class="n">4</div><div class="t"><b>Pruebas y evidencias.</b> <i>"Toma tú las capturas para aprender mientras te veo."</i><br>
-Se probaron los errores de validación, se revisaron los archivos <code>.txt</code> y se tomaron las capturas de este documento.</div></div>
-<div class="paso"><div class="n">5</div><div class="t"><b>Documentación.</b> <i>"Arma la ficha técnica del avance."</i><br>
+<div class="paso"><div class="n">6</div><div class="t"><b>Capturas de pantalla.</b><br>
+Se tomaron las capturas del programa en ejecución que aparecen en este documento.</div></div>
+<div class="paso"><div class="n">7</div><div class="t"><b>Documentación.</b> <i>"Arma la ficha técnica del avance."</i><br>
 Se redactó este documento con las capturas, el modelo de datos y este registro.</div></div>
 
 <div class="nota"><b>Aprendizaje del equipo:</b> la IA explicó cada parte del código con ejemplos simples (<code>if</code>,
