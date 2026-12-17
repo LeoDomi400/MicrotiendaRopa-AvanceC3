@@ -7,3 +7,9 @@ nbproject/private/
 
 # Configuración local del asistente
 .claude/
+*.zip
+documentos/GuiaTemas_MicrotiendaRopa.pdf
+documentos/guia_temas.html
+documentos/TemasPorFormulario.pdf
+reporte_*.csv
+resumen.txt

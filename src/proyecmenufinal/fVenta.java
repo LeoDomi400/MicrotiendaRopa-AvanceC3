@@ -75,6 +75,26 @@ public class fVenta extends javax.swing.JInternalFrame {
         }
     }
 
+    // MATRIZ: una fila por cada venta.
+    // Columna 0 = cantidad de prendas, columna 1 = dinero (total)
+    double[][] crearMatriz() {
+        double[][] matriz = new double[modelo.getRowCount()][2];
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            matriz[i][0] = Double.parseDouble(modelo.getValueAt(i, 3).toString());
+            matriz[i][1] = Double.parseDouble(modelo.getValueAt(i, 5).toString());
+        }
+        return matriz;
+    }
+
+    // RECURSIVIDAD: suma una columna de la matriz.
+    // La función se llama a sí misma hasta llegar a la última fila
+    double sumar(double[][] matriz, int columna, int fila) {
+        if (fila == matriz.length) {
+            return 0; // caso base: ya no quedan filas
+        }
+        return matriz[fila][columna] + sumar(matriz, columna, fila + 1);
+    }
+
     // Borra lo escrito en las cajas de texto
     void limpiar() {
         txtPrenda.setText("");
@@ -102,6 +122,7 @@ public class fVenta extends javax.swing.JInternalFrame {
         txtPrecio = new javax.swing.JTextField();
         btnRegistrar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
+        btnResumen = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblVentas = new javax.swing.JTable();
 
@@ -163,6 +184,15 @@ public class fVenta extends javax.swing.JInternalFrame {
         getContentPane().add(btnLimpiar);
         btnLimpiar.setBounds(180, 165, 110, 30);
 
+        btnResumen.setText("Total vendido");
+        btnResumen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResumenActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnResumen);
+        btnResumen.setBounds(300, 165, 130, 30);
+
         tblVentas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -191,7 +221,7 @@ public class fVenta extends javax.swing.JInternalFrame {
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
         // 1. Debe existir un cliente (creado en el Formulario 1)
         if (cmbCliente.getSelectedItem() == null) {
-            JOptionPane.showMessageDialog(this, "Primero registre un cliente en Gestión > Clientes.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Primero registre un cliente en Ventas > Clientes.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -248,6 +278,20 @@ public class fVenta extends javax.swing.JInternalFrame {
         cargarClientes();
     }//GEN-LAST:event_btnRecargarActionPerformed
 
+    // TOTAL VENDIDO: usa la matriz y la función recursiva
+    private void btnResumenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResumenActionPerformed
+        // EXCEPCIÓN: por si el archivo tiene una línea mal escrita
+        try {
+            double[][] matriz = crearMatriz();
+            int prendas = (int) sumar(matriz, 0, 0);
+            double dinero = Math.round(sumar(matriz, 1, 0) * 100) / 100.0;
+            JOptionPane.showMessageDialog(this, "Prendas vendidas: " + prendas
+                    + "\nDinero vendido: $" + dinero);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Hay una venta mal escrita en ventas.txt");
+        }
+    }//GEN-LAST:event_btnResumenActionPerformed
+
     // LIMPIAR: deja las cajas de texto vacías
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         limpiar();
@@ -258,6 +302,7 @@ public class fVenta extends javax.swing.JInternalFrame {
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnRecargar;
     private javax.swing.JButton btnRegistrar;
+    private javax.swing.JButton btnResumen;
     private javax.swing.JComboBox<String> cmbCliente;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblCantidad;

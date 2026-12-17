@@ -32,11 +32,16 @@ public class fMenu extends javax.swing.JFrame {
 
         jDesktopPane1 = new javax.swing.JDesktopPane();
         jMenuBar1 = new javax.swing.JMenuBar();
-        mnuGestion = new javax.swing.JMenu();
-        itemClientes = new javax.swing.JMenuItem();
         mnuVentas = new javax.swing.JMenu();
+        itemClientes = new javax.swing.JMenuItem();
         itemVentas = new javax.swing.JMenuItem();
+        mnuInventario = new javax.swing.JMenu();
+        itemProductos = new javax.swing.JMenuItem();
+        itemExistencias = new javax.swing.JMenuItem();
         mnuReportes = new javax.swing.JMenu();
+        itemReporte = new javax.swing.JMenuItem();
+        itemReporteProductos = new javax.swing.JMenuItem();
+        mnuDashboard = new javax.swing.JMenu();
         itemDashboard = new javax.swing.JMenuItem();
         mnuAyuda = new javax.swing.JMenu();
         itemIntegrantes = new javax.swing.JMenuItem();
@@ -55,7 +60,7 @@ public class fMenu extends javax.swing.JFrame {
             .addGap(0, 577, Short.MAX_VALUE)
         );
 
-        mnuGestion.setText("Gestión");
+        mnuVentas.setText("Ventas");
 
         itemClientes.setText("Clientes");
         itemClientes.addActionListener(new java.awt.event.ActionListener() {
@@ -63,11 +68,7 @@ public class fMenu extends javax.swing.JFrame {
                 itemClientesActionPerformed(evt);
             }
         });
-        mnuGestion.add(itemClientes);
-
-        jMenuBar1.add(mnuGestion);
-
-        mnuVentas.setText("Ventas");
+        mnuVentas.add(itemClientes);
 
         itemVentas.setText("Registrar venta");
         itemVentas.addActionListener(new java.awt.event.ActionListener() {
@@ -79,17 +80,57 @@ public class fMenu extends javax.swing.JFrame {
 
         jMenuBar1.add(mnuVentas);
 
+        mnuInventario.setText("Inventario");
+
+        itemProductos.setText("Productos");
+        itemProductos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemProductosActionPerformed(evt);
+            }
+        });
+        mnuInventario.add(itemProductos);
+
+        itemExistencias.setText("Existencias por talla");
+        itemExistencias.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemExistenciasActionPerformed(evt);
+            }
+        });
+        mnuInventario.add(itemExistencias);
+
+        jMenuBar1.add(mnuInventario);
+
         mnuReportes.setText("Reportes");
 
-        itemDashboard.setText("Dashboard");
+        itemReporte.setText("Reporte de ventas");
+        itemReporte.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemReporteActionPerformed(evt);
+            }
+        });
+        mnuReportes.add(itemReporte);
+
+        itemReporteProductos.setText("Reporte de productos");
+        itemReporteProductos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemReporteProductosActionPerformed(evt);
+            }
+        });
+        mnuReportes.add(itemReporteProductos);
+
+        jMenuBar1.add(mnuReportes);
+
+        mnuDashboard.setText("Dashboard");
+
+        itemDashboard.setText("Resumen general");
         itemDashboard.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 itemDashboardActionPerformed(evt);
             }
         });
-        mnuReportes.add(itemDashboard);
+        mnuDashboard.add(itemDashboard);
 
-        jMenuBar1.add(mnuReportes);
+        jMenuBar1.add(mnuDashboard);
 
         mnuAyuda.setText("Ayuda");
 
@@ -119,7 +160,7 @@ public class fMenu extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    // Gestión -> Clientes: abre el Formulario 1
+    // Ventas -> Clientes: abre el Formulario 1
     private void itemClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemClientesActionPerformed
       fCliente objCliente = new fCliente();
       objCliente.setVisible(true);
@@ -133,9 +174,39 @@ public class fMenu extends javax.swing.JFrame {
       jDesktopPane1.add(objVenta,0);
     }//GEN-LAST:event_itemVentasActionPerformed
 
-    // Reportes -> Dashboard: todavía no existe, se hará en la fase final
+    // Inventario -> Productos: abre el Formulario 3
+    private void itemProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemProductosActionPerformed
+      fProducto objProducto = new fProducto();
+      objProducto.setVisible(true);
+      jDesktopPane1.add(objProducto,0);
+    }//GEN-LAST:event_itemProductosActionPerformed
+
+    // Inventario -> Existencias por talla: abre el Formulario 4
+    private void itemExistenciasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemExistenciasActionPerformed
+      fExistencias objExistencias = new fExistencias();
+      objExistencias.setVisible(true);
+      jDesktopPane1.add(objExistencias,0);
+    }//GEN-LAST:event_itemExistenciasActionPerformed
+
+    // Reportes -> Reporte de ventas: abre el Formulario 5
+    private void itemReporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemReporteActionPerformed
+      fReporte objReporte = new fReporte();
+      objReporte.setVisible(true);
+      jDesktopPane1.add(objReporte,0);
+    }//GEN-LAST:event_itemReporteActionPerformed
+
+    // Reportes -> Reporte de productos: abre el Formulario 6
+    private void itemReporteProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemReporteProductosActionPerformed
+      fReporteProductos objReporteProductos = new fReporteProductos();
+      objReporteProductos.setVisible(true);
+      jDesktopPane1.add(objReporteProductos,0);
+    }//GEN-LAST:event_itemReporteProductosActionPerformed
+
+    // Dashboard -> Resumen general: abre la pantalla extra
     private void itemDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemDashboardActionPerformed
-      JOptionPane.showMessageDialog(this, "Dashboard: estará disponible en la fase final del proyecto.");
+      fDashboard objDashboard = new fDashboard();
+      objDashboard.setVisible(true);
+      jDesktopPane1.add(objDashboard,0);
     }//GEN-LAST:event_itemDashboardActionPerformed
 
     // Ayuda -> Integrantes: muestra el nombre del sistema y del grupo
@@ -185,12 +256,17 @@ public class fMenu extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem itemClientes;
     private javax.swing.JMenuItem itemDashboard;
+    private javax.swing.JMenuItem itemExistencias;
     private javax.swing.JMenuItem itemIntegrantes;
+    private javax.swing.JMenuItem itemProductos;
+    private javax.swing.JMenuItem itemReporte;
+    private javax.swing.JMenuItem itemReporteProductos;
     private javax.swing.JMenuItem itemVentas;
     private javax.swing.JDesktopPane jDesktopPane1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenu mnuAyuda;
-    private javax.swing.JMenu mnuGestion;
+    private javax.swing.JMenu mnuDashboard;
+    private javax.swing.JMenu mnuInventario;
     private javax.swing.JMenu mnuReportes;
     private javax.swing.JMenu mnuVentas;
     // End of variables declaration//GEN-END:variables

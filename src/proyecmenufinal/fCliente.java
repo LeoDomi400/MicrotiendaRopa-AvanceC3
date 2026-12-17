@@ -86,11 +86,38 @@ public class fCliente extends javax.swing.JInternalFrame {
             JOptionPane.showMessageDialog(this, "El teléfono debe tener 10 números.", "Error", JOptionPane.ERROR_MESSAGE);
             return false;
         }
-        if (!correo.contains("@") || !correo.contains(".")) {
-            JOptionPane.showMessageDialog(this, "El correo no es válido (ejemplo: ana@gmail.com).", "Error", JOptionPane.ERROR_MESSAGE);
+        // Debe haber un nombre antes de la @ y terminar en gmail.com o hotmail.com
+        if (!correo.toLowerCase().matches("[a-z0-9._-]+@(gmail|hotmail)\\.com")) {
+            JOptionPane.showMessageDialog(this, "El correo debe ser de Gmail o Hotmail (ejemplo: ana@gmail.com).", "Error", JOptionPane.ERROR_MESSAGE);
             return false;
         }
         return true;
+    }
+
+    // BÚSQUEDA SECUENCIAL: revisa fila por fila.
+    // Devuelve el número de la fila, o -1 si la cédula no existe
+    int buscar(String cedula) {
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            if (modelo.getValueAt(i, 0).toString().equals(cedula)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // ORDENAMIENTO BURBUJA: compara dos filas vecinas y,
+    // si están al revés (de la Z a la A), las intercambia
+    void ordenarPorNombre() {
+        int n = modelo.getRowCount();
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+                String nombre1 = modelo.getValueAt(j, 1).toString();
+                String nombre2 = modelo.getValueAt(j + 1, 1).toString();
+                if (nombre1.compareToIgnoreCase(nombre2) > 0) {
+                    modelo.moveRow(j + 1, j + 1, j);
+                }
+            }
+        }
     }
 
     // Borra lo escrito en las cajas de texto
@@ -123,6 +150,8 @@ public class fCliente extends javax.swing.JInternalFrame {
         btnEditar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
+        btnBuscar = new javax.swing.JButton();
+        btnOrdenar = new javax.swing.JButton();
         lblAyuda = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblClientes = new javax.swing.JTable();
@@ -194,6 +223,24 @@ public class fCliente extends javax.swing.JInternalFrame {
         getContentPane().add(btnLimpiar);
         btnLimpiar.setBounds(380, 165, 110, 30);
 
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnBuscar);
+        btnBuscar.setBounds(500, 165, 110, 30);
+
+        btnOrdenar.setText("Ordenar A-Z");
+        btnOrdenar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnOrdenarActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnOrdenar);
+        btnOrdenar.setBounds(620, 165, 140, 30);
+
         lblAyuda.setText("Haga clic en un cliente de la tabla para editarlo o eliminarlo.");
         getContentPane().add(lblAyuda);
         lblAyuda.setBounds(20, 205, 500, 20);
@@ -235,11 +282,9 @@ public class fCliente extends javax.swing.JInternalFrame {
         String cedula = txtCedula.getText().trim();
 
         // No se permite repetir la misma cédula
-        for (int i = 0; i < modelo.getRowCount(); i++) {
-            if (modelo.getValueAt(i, 0).equals(cedula)) {
-                JOptionPane.showMessageDialog(this, "Ya existe un cliente con esa cédula.", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+        if (buscar(cedula) != -1) {
+            JOptionPane.showMessageDialog(this, "Ya existe un cliente con esa cédula.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
         }
 
         String[] fila = {cedula, txtNombre.getText().trim(), txtTelefono.getText().trim(), txtCorreo.getText().trim()};
@@ -289,6 +334,26 @@ public class fCliente extends javax.swing.JInternalFrame {
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    // BUSCAR: busca por cédula y muestra el cliente encontrado
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        int fila = buscar(txtCedula.getText().trim());
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "No existe un cliente con esa cédula.");
+            return;
+        }
+        tblClientes.setRowSelectionInterval(fila, fila);
+        txtNombre.setText(modelo.getValueAt(fila, 1).toString());
+        txtTelefono.setText(modelo.getValueAt(fila, 2).toString());
+        txtCorreo.setText(modelo.getValueAt(fila, 3).toString());
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    // ORDENAR: de la A a la Z por el nombre
+    private void btnOrdenarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrdenarActionPerformed
+        ordenarPorNombre();
+        guardarArchivo();
+        limpiar();
+    }//GEN-LAST:event_btnOrdenarActionPerformed
+
     // Al hacer clic en una fila, sus datos pasan a las cajas de texto
     private void tblClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClientesMouseClicked
         int fila = tblClientes.getSelectedRow();
@@ -303,10 +368,12 @@ public class fCliente extends javax.swing.JInternalFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnOrdenar;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAyuda;
     private javax.swing.JLabel lblCedula;

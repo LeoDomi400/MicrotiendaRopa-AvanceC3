@@ -1,0 +1,5 @@
+P04;Camiseta estampada;Camiseta;9.99
+P01;Camiseta básica;Camiseta;12.5
+P02;Jean azul;Pantalón;25.0
+P05;Chaqueta de jean;Chaqueta;35.0
+P03;Vestido floral;Vestido;40.0
