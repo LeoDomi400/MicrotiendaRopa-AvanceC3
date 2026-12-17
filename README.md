@@ -25,5 +25,5 @@ Menú principal con formularios internos en **Java Swing**, hecho con **Apache N
 3. Presionar **F6**. Necesita JDK 17 o más nuevo.
 
 ## Documentos
-- `documentos/Ejecuciones_MicrotiendaRopa.docx`: capturas y explicación de cada formulario.
+- `documentos/Ejecuciones_y_preguntas_MicrotiendaRopa.docx`: capturas, explicación y preguntas básicas de cada formulario.
 - `FichaTecnica_C3_MicrotiendaRopa.pdf`: ficha del avance (primeros dos formularios).

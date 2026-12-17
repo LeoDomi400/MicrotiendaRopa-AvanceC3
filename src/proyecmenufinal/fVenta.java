@@ -234,6 +234,12 @@ public class fVenta extends javax.swing.JInternalFrame {
             return;
         }
 
+        // El ; separa los datos en el archivo, por eso no se permite en la prenda
+        if (prenda.contains(";")) {
+            JOptionPane.showMessageDialog(this, "No use el signo ; en la prenda.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         // 3. Cantidad y precio deben ser números
         int cantidad;
         double precio;
