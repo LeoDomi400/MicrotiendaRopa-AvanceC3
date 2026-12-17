@@ -231,6 +231,10 @@ public class fProducto extends javax.swing.JInternalFrame {
             JOptionPane.showMessageDialog(this, "Escriba el código y el nombre.");
             return;
         }
+        if (nombre.length() < 3 || nombre.length() > 50) {
+            JOptionPane.showMessageDialog(this, "El nombre debe tener entre 3 y 50 caracteres.");
+            return;
+        }
         if (codigo.contains(";") || nombre.contains(";")) {
             JOptionPane.showMessageDialog(this, "No use el signo ; en los datos.");
             return;

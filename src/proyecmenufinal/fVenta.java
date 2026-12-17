@@ -234,6 +234,11 @@ public class fVenta extends javax.swing.JInternalFrame {
             return;
         }
 
+        if (prenda.length() < 3 || prenda.length() > 50) {
+            JOptionPane.showMessageDialog(this, "La prenda debe tener entre 3 y 50 caracteres.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         // El ; separa los datos en el archivo, por eso no se permite en la prenda
         if (prenda.contains(";")) {
             JOptionPane.showMessageDialog(this, "No use el signo ; en la prenda.", "Error", JOptionPane.ERROR_MESSAGE);

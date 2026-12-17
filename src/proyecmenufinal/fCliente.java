@@ -82,6 +82,11 @@ public class fCliente extends javax.swing.JInternalFrame {
             JOptionPane.showMessageDialog(this, "El nombre solo puede tener letras.", "Error", JOptionPane.ERROR_MESSAGE);
             return false;
         }
+        // Ni muy corto ni muy largo
+        if (nombre.length() < 3 || nombre.length() > 50) {
+            JOptionPane.showMessageDialog(this, "El nombre debe tener entre 3 y 50 letras.", "Error", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
         if (telefono.length() != 10 || !telefono.matches("[0-9]+")) {
             JOptionPane.showMessageDialog(this, "El teléfono debe tener 10 números.", "Error", JOptionPane.ERROR_MESSAGE);
             return false;
