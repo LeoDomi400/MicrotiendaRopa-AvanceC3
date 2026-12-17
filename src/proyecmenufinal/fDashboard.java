@@ -27,6 +27,7 @@ public class fDashboard extends javax.swing.JInternalFrame {
         initComponents();
         modelo = (DefaultTableModel) tblResumen.getModel();
         modeloTallas = (DefaultTableModel) tblTallas.getModel();
+        tblTallas.getColumnModel().getColumn(6).setPreferredWidth(200); // columna del gráfico más ancha
         mostrarResumen();
     }
 
@@ -153,14 +154,15 @@ public class fDashboard extends javax.swing.JInternalFrame {
         modelo.addRow(new Object[]{"Talla con más prendas", tallas[mayor] + " (" + totalTalla[mayor] + ")"});
         modelo.addRow(new Object[]{"Producto más caro", buscarProductoMasCaro()});
 
-        // Segunda tabla: cada talla con una barra (una raya por cada prenda)
+        // Segunda tabla: cuántas prendas de cada tipo hay en cada talla,
+        // con su total y una barra (una raya por cada prenda)
         modeloTallas.setRowCount(0);
         for (int j = 0; j < 4; j++) {
             String barra = "";
             for (int k = 0; k < totalTalla[j]; k++) {
                 barra = barra + "|";
             }
-            modeloTallas.addRow(new Object[]{tallas[j], totalTalla[j], barra});
+            modeloTallas.addRow(new Object[]{tallas[j], matriz[0][j], matriz[1][j], matriz[2][j], matriz[3][j], totalTalla[j], barra});
         }
     }
 
@@ -232,7 +234,7 @@ public class fDashboard extends javax.swing.JInternalFrame {
         getContentPane().add(jScrollPane1);
         jScrollPane1.setBounds(20, 100, 500, 150);
 
-        lblTallas.setText("Prendas por talla");
+        lblTallas.setText("Prendas por talla y tipo");
         getContentPane().add(lblTallas);
         lblTallas.setBounds(20, 265, 300, 25);
 
@@ -241,11 +243,11 @@ public class fDashboard extends javax.swing.JInternalFrame {
 
             },
             new String [] {
-                "Talla", "Prendas", "Gráfico"
+                "Talla", "Camiseta", "Pantalón", "Vestido", "Chaqueta", "Total", "Gráfico"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false
+                false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -255,7 +257,7 @@ public class fDashboard extends javax.swing.JInternalFrame {
         jScrollPane2.setViewportView(tblTallas);
 
         getContentPane().add(jScrollPane2);
-        jScrollPane2.setBounds(20, 295, 500, 100);
+        jScrollPane2.setBounds(20, 295, 740, 100);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
